@@ -4,6 +4,6 @@ The lead lag map can be broken down into several components, the timeline, the l
 
 ## Timeline
 The timeline can be found in the bottom right corner of the map underneath the search icon.
-
+[[https://github.com/vialab/LeadLag-Chart/tree/nodeServer/wiki/timeline.png]]
 
 # Server Side

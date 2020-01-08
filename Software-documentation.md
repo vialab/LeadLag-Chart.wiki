@@ -9,8 +9,8 @@ The timeline can be found in the bottom right corner of the map underneath the s
 
 The timeline is responsible for allowing the user to select years to query. The restrictions for the year selection is there must be more than 1 year and less than 6. To adjust the restrictions change the maxSelection and minSelection member variables for object timeline in components.js.
 ### Member Variables for timeline Object ../components.js
-` timeline: {
-    years: { min: null, max: null },
+```timeline: { 
+    years: { min: null, max: null },    
     maxSelection: 5,
     minSelection: 2,
     legend: null,
@@ -23,12 +23,13 @@ The timeline is responsible for allowing the user to select years to query. The 
     xScale: null,
     scale: null,
     currentSelection: { min: null, max: null },
-`
+```
 
 Most of these variables are used to control the visualization of the timeline. The currentSelection can be used to get the current year the user has selected. The legend variable is a reference to the legend cmp object. The year is written to the legend therefor the timeline needs a reference to the legend in order to adjust the date. The size depicts the size of the timeline in pixels, the group is the svg element that contains the timeline and the brush is the scrubber.
 
 ### on end function for timeline Object ../components.js
-` .on("end", function() {
+```
+.on("end", function() {
           let selection = d3.event.selection;
           console.log(d3.event.sourceEvent);
           if (!d3.event.sourceEvent || !selection) {
@@ -56,12 +57,14 @@ Most of these variables are used to control the visualization of the timeline. T
               selection[0] -=
                 (self.minSelection - diff) * self.xScale.bandwidth();
             }
-          }`
+          }
+```
 
 The above function is tasked with determining the size of the scrubber. Once the size of the scrubber is calculated it is divided by the scale to get the number of years that the scrubber encompasses. The number of years is stored in the diff variable and then is compared to see if it is less than 2 years or greater than 5. If the scrubber size is greater or less than the restriction the scrubber size is adjusted.
 
 ### Brush Snapping to year in timeline Object ../components.js
-`         let xStart = selection[0];
+```       
+          let xStart = selection[0];
           let xEnd = selection[1];
           let begin = Math.round(xStart / self.xScale.bandwidth());
           let end = Math.round(xEnd / self.xScale.bandwidth());
@@ -77,7 +80,8 @@ The above function is tasked with determining the size of the scrubber. Once the
           self.currentSelection = {
             min: self.span.min + begin,
             max: self.span.min + end
-          };` 
+          };
+``` 
 
 The above code is responsible for aligning the brush with the closest years(the brush cannot select partial years). The first block calculates the nearest year range and then invokes self.brush.move passing in the new range as parameters.
 

@@ -57,7 +57,29 @@ Most of these variables are used to control the visualization of the timeline. T
                 (self.minSelection - diff) * self.xScale.bandwidth();
             }
           }`
-The above function is tasked with determining the size of the scrubber relative to the scale. 
+
+The above function is tasked with determining the size of the scrubber. Once the size of the scrubber is calculated it is divided by the scale to get the number of years that the scrubber encompasses. The number of years is stored in the diff variable and then is compared to see if it is less than 2 years or greater than 5. If the scrubber size is greater or less than the restriction the scrubber size is adjusted.
+
+### Brush Snapping to year in timeline Object ../components.js
+`         let xStart = selection[0];
+          let xEnd = selection[1];
+          let begin = Math.round(xStart / self.xScale.bandwidth());
+          let end = Math.round(xEnd / self.xScale.bandwidth());
+          if (self.span.min + end > self.span.max) {
+            end -= self.span.min + end - self.span.max;
+          }
+          d3.select(this)
+            .transition()
+            .call(self.brush.move, [
+              self.scale(self.span.min + begin),
+              self.scale(self.span.min + end)
+            ]);
+          self.currentSelection = {
+            min: self.span.min + begin,
+            max: self.span.min + end
+          };` 
+
+The above code is responsible for aligning the brush with the closest years(the brush cannot select partial years). The first block calculates the nearest year range and then invokes self.brush.move passing in the new range as parameters.
 
 
 

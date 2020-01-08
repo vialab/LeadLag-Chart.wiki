@@ -57,6 +57,8 @@ Most of these variables are used to control the visualization of the timeline. T
                 (self.minSelection - diff) * self.xScale.bandwidth();
             }
           }`
+The above function is tasked with determining the size of the scrubber relative to the scale. 
+
 
 
 # Server Side

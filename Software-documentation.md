@@ -29,7 +29,7 @@ timeline: {
 Most of these variables are used to control the visualization of the timeline. The currentSelection can be used to get the current year the user has selected. The legend variable is a reference to the legend cmp object. The year is written to the legend therefor the timeline needs a reference to the legend in order to adjust the date. The size depicts the size of the timeline in pixels, the group is the svg element that contains the timeline and the brush is the scrubber.
 
 ### on end function for timeline Object ../components.js
-```
+```javascript
 .on("end", function() {
           let selection = d3.event.selection;
           console.log(d3.event.sourceEvent);

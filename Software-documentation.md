@@ -9,7 +9,7 @@ The timeline can be found in the bottom right corner of the map underneath the s
 
 The timeline is responsible for allowing the user to select years to query. The restrictions for the year selection is there must be more than 1 year and less than 6. To adjust the restrictions change the maxSelection and minSelection member variables for object timeline in components.js.
 ### Member Variables for timeline Object ../components.js
-```
+```javascript
 timeline: { 
     years: { min: null, max: null },    
     maxSelection: 5,

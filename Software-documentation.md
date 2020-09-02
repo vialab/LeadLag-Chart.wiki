@@ -248,10 +248,30 @@ class RecommendedKeywords {
   }// if new recommended values appear send to server
 }
 ```
-### Backend
+## Legend
+![](images/legend.PNG)
 ```javascript
-const getFilterNames = async (req, res);//This function is used for auto-complete in the filter section of the paper view page (expected input: const requiredInfo = { filter: "", currentValue: "", ids: [], isPubmed: false, year: 0, }; )
-const getFilteredIDs = async (req, res);//This function will give back the ids that meet the fields that are supplied (expected input: const requiredInfo = { fields: [], ids: [], isPubmed: false, year: 0 };) 
+legend: {
+    onColorChange(callback) {
+    },//callback that gets called when the color scale has changed
+    setKeyword(keyword) {
+
+    },//sets keyword being displayed in legend
+    setDate(date) {
+
+    },//sets date being displayed in legend
+    raise() {
+    },//raises legend above everything else in the svg
+
+    visualize(colorScale, svg) {
+
+    },//render function
+    swatchClick() {
+
+    },//handles when swatch is clicked for changing map color scale
+    updateColorScaleYears(colorScale) {
+    },//updates the color scale
+  },
 ```
 ## Loading Data
 

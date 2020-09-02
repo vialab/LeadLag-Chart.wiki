@@ -130,7 +130,7 @@ This file all of the frontend features in their own classes.
 ## Code Supporting Key Features
 
 ## Main Panel
-![](images/Panel.PNG)
+![](images/panel.PNG)
 
 ## Canada Output Graph
 ![](images/standardDeviationGraph.PNG)

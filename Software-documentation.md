@@ -128,6 +128,7 @@ This file all of the frontend features in their own classes.
 </li>
 </details>
 ## Code Supporting Key Features
+
 ## Main Panel
 ![](images/Panel.PNG)
 

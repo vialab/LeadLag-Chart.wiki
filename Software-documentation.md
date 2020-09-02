@@ -186,49 +186,67 @@ const loadRules = async (req, res);//load rules initially
 ![](images/toolbar.PNG)
 ### Frontend
 ```javascript
-//front.js
-searchForQuery(); //this is called when the basic search is clicked on the UI
-ruleSearch(); //this is called when the rule search is clicked on the UI
-//newfront.js
-spinIconDb(); //this is called when the db icon is clicked. This sets the current database.
-snapshot(); //this is called when the camera icon is clicked.
-//dbManager.js
-//this contains the current database state. It is where all of the front end differences for pubmed and erudit reside. For example, the citation icon in the range is used for pubmed while in Erudit a T icon is used.
+class STDGraph {
+  constructor(size, data, parentID, margin = null) {
+  }
+  reset() {
+  } //removes graph from DOM
+
+  updateData(data) {
+  } // call this when there is more Canada data, this will invoke a render call
+  render() {
+  } // renders graph to DOM
+  onScrubberResize(selection) {
+  }// adjusts deadzone to prevent brush from going beyond its selection
+
+  onScrubberBrushed(selection) {
+  }//prevents brush from entering the deadzone
+}
 ```
-### Backend
+## Event Graphs
+
+![](images/eventGraph.PNG)
+
 ```javascript
-const ruleSearch = async (req, res);//searches the current database for the supplied rules (expected input: const requireInfo = { bins: {},years: [], isPubmed: false,};)
-const search = async function (req, res);//searches the current database for the term and range that is specified (expected input: const requireInfo = { rule: {}, bins: {}, years: [], term: "", isPubmed: false,};)
-const submitSnapshot = async (req, res); //takes the snapshot and puts it in the snapshot_log table (expected input: const requiredInfo = { selection: [], filters: [], img: "", info: {} }; )
+class EventGraph {
+  constructor(
+    size,
+    data,
+    parentID,
+    eventName,
+    title = null,
+    color = null,
+    margin = null
+  ) {
 
+  }
+  reset() {
+  }//removes graph from DOM
+
+  setColor(color) {
+  }//set eventgraph block color
+
+  updateData(data, value, color = null) {
+  }//update position for the event graph
+
+  createScrubberLines(position) {
+  }//creates lines inline with the Scrubber on the Canada Output Graph
+  render() {
+  }//initial render not necessary to call if you call updateData
+
+  updateColor(color) {
+  }//call this when the legend color scale changes
+}
 ```
-## Paper View
 
-![](images/paperview.PNG)
+## Glyphs
 
-## Paper Overlay
-
-![](images/paperclickPNG.PNG)
-### Frontend
+![](images/glyphButtons.PNG)
 ```javascript
-drawPaperList(
-  papers,
-  all_max,
-  sentenceHits,
-  ruleHits,
-  local_norm = false
-);
-
-drawPapersByIndex(results, local_norm = false);
 
 ```
-### Backend
-```javascript
-const getPapers = async (req, res); //gets the papers given the current selection in the grid view (expected input: const requiredInfo = { selections: [], rangeLeft: 0, rangeRight: 0, isPubmed: false,};)
-const getPaper = async (req, res); //gets a specific paper, this is used when a user clicks a paper and the overlay pops up with all the information (expected input: let requiredInfo = { paper_id: 0, isPubmed: false };)
-```
 
-## Paper Filters
+## Recommended
 
 ![](images/paperFilter.PNG)
 ### Frontend

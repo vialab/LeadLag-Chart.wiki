@@ -232,14 +232,21 @@ class MetricButtonGroup {
 
 ## Recommended
 
-![](images/paperFilter.PNG)
-### Frontend
+![](images/recommendedAnalysis.PNG)
 ```javascript
-//newfront.js
-submitFilters(); //called on submit, invokes getFilteredPapers()
-addRowToFilterForm(); //called when filter is added
-getFilterSuggestions(currentValue, filter, element); //called constantly when a filter field has new data. It is essentially the auto-complete
-getFilteredPapers();//gets the data from the server
+class RecommendedKeywords {
+  constructor(parent, submission) {
+
+  }
+
+  async getRecommended(callback) {
+
+  }//gets recommended data from server
+
+  async putRecommended(recommended) {
+
+  }// if new recommended values appear send to server
+}
 ```
 ### Backend
 ```javascript

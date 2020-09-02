@@ -193,7 +193,41 @@ class EventGraph {
 
 ![](images/glyphButtons.PNG)
 ```javascript
+class MetricButtonGroup {
+  constructor(dataObject, scrubber, deviationCountry, stdGraph, svg) {
 
+  }
+  reset() {
+
+  }//resets to default button clicked
+
+  highlightDefault() {
+  }//highlights default color
+  deviationCountryClick() {
+
+  }//default glyph function
+  setInstitutions(institutes) {
+  }//reference to the institutions on the map
+
+  deviationToWorld() {
+  }//sets institutions size relative to world output
+
+  async paperCitations() {
+  }//sets institutions size relative to institution's citations
+
+  consistency() {
+  }//in house metric for the paper output consistency over the span of the years selected
+
+  async funding() {
+  }//gets funding for all of the institution's papers
+  async getPaperCitations() {
+  }//gets the citations for all of the institutions
+
+  standardDeviation(values) {
+  }//standard devation
+  async query(route, params) {
+  }//utility query function
+}
 ```
 
 ## Recommended

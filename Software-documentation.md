@@ -128,12 +128,11 @@ This file all of the frontend features in their own classes.
 </li>
 </details>
 ## Code Supporting Key Features
-## Main View
-![](images/citation_galaxy.PNG)
+## Main Panel
+![](images/Panel.PNG)
 
-## Grid
-
-![](images/grid.PNG)
+## Canada Output Graph
+![](images/standardDeviationGraph.PNG)
 ### Frontend
 ```javascript
 //front.js

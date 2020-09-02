@@ -134,57 +134,7 @@ This file all of the frontend features in their own classes.
 
 ## Canada Output Graph
 ![](images/standardDeviationGraph.PNG)
-### Frontend
-```javascript
-//front.js
-prepContainers(); // this function is responsible for clearing the grid and prepping it for new data
-drawAllYears(data): // this function is responsible for drawing the new data in the grid
-```
-### Backend
-```javascript
-const getGridVisualization = async (req, res);//This function can be used to get the grid view if you already have data in the user table (very useful for making new features) - const requiredInfo = { bins: {}, years: [], isPubmed: false };
-const ruleSearch = async (req, res); //This is the rule search api which changes the grid and updates the user table const requireInfo = {bins: {}, years: [], isPubmed: false,};
-const search = async function (req, res); //This is the search api which changes the grid and updates the user table const requireInfo = { rule: {}, bins: {}, years: [], term: "", isPubmed: false,};
-```
-## Rules
 
-![](images/rules.PNG)
-### Frontend
-```javascript
-//manager.js
-loadData(  table_name,
-  params,
-  draw_table = true,
-  callback = undefined,
-  new_load = true); //this function is called after the rule query is returned form the server. It calls populateTable.
-
-populateTable(
-  signals,
-  name,
-  table,
-  links,
-  actions,
-  schema,
-  external_data,
-  aliases
-); //This function is responsible for drawing the rule tables
-
-showAddRow(); //this is the function that appends another set of rules to the rule table
-```
-### Backend
-```javascript
-const deleteRuleSet = async (req, res);//deletes rulesets
-const updateRuleSet = async (req, res);//updates rulesets 
-const addRuleSet = async (req, res);//add rule sets to user table
-const loadRuleSets = async (req, res);//initial load of the rule sets
-const updateRule = async (req, res);//update specific rules
-const addRule = async (req, res);//add rules
-const loadRules = async (req, res);//load rules initially
-```
-## Header
-
-![](images/toolbar.PNG)
-### Frontend
 ```javascript
 class STDGraph {
   constructor(size, data, parentID, margin = null) {

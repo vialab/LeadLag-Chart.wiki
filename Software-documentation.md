@@ -127,6 +127,7 @@ This file all of the frontend features in their own classes.
 </details>
 </li>
 </details>
+
 ## Code Supporting Key Features
 
 ## Main Panel
